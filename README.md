@@ -59,17 +59,17 @@ Das Schema liegt in [`supabase/schema.sql`](supabase/schema.sql): Tabellen `publ
 - `public.profiles` speichert den eindeutigen Benutzernamen (3–20 Zeichen, Kleinbuchstaben, Zahlen, `.`, `_`, `-`) zu jedem Auth-Konto.
 - Bei der Registrierung wird das Profil automatisch per Trigger auf `auth.users` angelegt.
 - Für die Anmeldung löst `public.login_email_for_username` den Benutzernamen zu der internen Login-Adresse auf. Neue Konten erhalten intern `<benutzername>@menschen.local`; die E-Mail-Adresse wird nicht abgefragt.
-- Die drei Startpersonen gehören zu Tobis Konto mit dem Benutzernamen `tobi`.
+- Die drei Startpersonen gehören zu Tobis Konto mit dem Benutzernamen `user11` (Login-Adresse `user11@gmail.com`).
 
 ### Umzug auf die eigene Supabase-Instanz
 
-Die Personen-Datenbank nutzt eine eigene Supabase-Instanz (`ldwackbexwhihbsibdze`, Account von opboxnull), getrennt vom DEL-Trainer-Projekt (`uakioxhypckbhnqciury`). Beim Umzug wurden Tobis Konto (Benutzername `tobi`, bisherige E-Mail `tobi15y5@gmail.com`, gleiches Passwort) und die drei Personen übernommen. Das alte Projekt bleibt als Sicherung unverändert erhalten.
+Die Personen-Datenbank nutzt eine eigene Supabase-Instanz (`ldwackbexwhihbsibdze`, Account von opboxnull), getrennt vom DEL-Trainer-Projekt (`uakioxhypckbhnqciury`). Tobis Konto nutzt denselben Login wie beim DEL-Trainer: E-Mail `user11@gmail.com` (bzw. Benutzername `user11`) mit dem Passwort des DEL-Trainer-Kontos. Die drei Personen hängen an diesem Konto. Das alte Projekt bleibt als Sicherung unverändert erhalten.
 
 ## Login und Registrierung
 
 Die App ist privat, aber neue Konten können sich selbst registrieren:
 
-- **Anmelden:** Benutzername und Passwort. Für das bestehende Konto funktioniert auch weiterhin die E-Mail-Adresse `tobi15y5@gmail.com` mit dem bisherigen Passwort.
+- **Anmelden:** Benutzername oder E-Mail-Adresse und Passwort. Für Tobis Konto funktioniert `user11@gmail.com` (oder der Benutzername `user11`) mit dem Passwort des DEL-Trainer-Kontos.
 - **Registrieren:** Benutzername, Passwort (mindestens 8 Zeichen) und Passwort-Wiederholung. Neue Konten starten mit einem leeren eigenen Verzeichnis.
 - Das Passwort kann im laufenden Betrieb über das Konto-Menü (Avatar oben rechts → **Passwort ändern**) geändert werden.
 

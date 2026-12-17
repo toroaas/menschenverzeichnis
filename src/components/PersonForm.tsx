@@ -146,7 +146,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.name}
                 onChange={(event) => setField('name', event.target.value)}
-                placeholder="Vor- und Nachname"
+                placeholder="Name eingeben"
                 maxLength={120}
                 autoComplete="off"
                 autoFocus
@@ -163,7 +163,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.nickname}
                 onChange={(event) => setField('nickname', event.target.value)}
-                placeholder="z. B. Tobi"
+                placeholder="Spitzname eingeben"
                 maxLength={80}
                 autoComplete="off"
               />
@@ -178,7 +178,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.role}
                 onChange={(event) => setField('role', event.target.value)}
-                placeholder="z. B. YouTuber, Lehrerin, Klassenkamerad"
+                placeholder="Rolle oder Beruf eingeben"
                 maxLength={160}
                 autoComplete="off"
               />
@@ -191,8 +191,8 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 value={draft.categories}
                 onChange={(next) => setField('categories', next)}
                 suggestions={categorySuggestions}
-                placeholder="Kategorie hinzufügen …"
-                hint="Mehrere möglich – z. B. Freund, Familie oder YouTuber. Mit Enter bestätigen."
+                placeholder="Kategorie hinzufügen"
+                hint="Mehrere möglich – mit Enter bestätigen."
                 tone="sky"
               />
             </div>
@@ -206,7 +206,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.location}
                 onChange={(event) => setField('location', event.target.value)}
-                placeholder="Stadt oder Region"
+                placeholder="Ort eingeben"
                 maxLength={120}
                 autoComplete="off"
               />
@@ -225,7 +225,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 value={draft.topics}
                 onChange={(next) => setField('topics', next)}
                 suggestions={topicSuggestions}
-                placeholder="z. B. Formel 1, KI oder Speedcubing …"
+                placeholder="Thema hinzufügen"
                 hint="Mit Komma oder Enter hinzufügen."
                 tone="sage"
               />
@@ -238,7 +238,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 value={draft.skills}
                 onChange={(next) => setField('skills', next)}
                 suggestions={skillSuggestions}
-                placeholder="z. B. Programmieren, Fotografie oder Klavier …"
+                placeholder="Fähigkeit hinzufügen"
                 hint="Was kann die Person besonders gut?"
                 tone="peach"
               />
@@ -262,7 +262,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 inputMode="email"
                 value={draft.email}
                 onChange={(event) => setField('email', event.target.value)}
-                placeholder="name@beispiel.de"
+                placeholder="E-Mail-Adresse eingeben"
                 maxLength={200}
                 autoComplete="off"
               />
@@ -279,7 +279,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 inputMode="tel"
                 value={draft.phone}
                 onChange={(event) => setField('phone', event.target.value)}
-                placeholder="+49 170 1234567"
+                placeholder="Telefonnummer eingeben"
                 maxLength={80}
                 autoComplete="off"
               />
@@ -297,7 +297,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 inputMode="url"
                 value={draft.website}
                 onChange={(event) => setField('website', event.target.value)}
-                placeholder="https://instagram.com/… oder youtube.com/@…"
+                placeholder="Adresse eingeben"
                 maxLength={400}
                 autoComplete="off"
               />
@@ -312,7 +312,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input field-textarea"
                 value={draft.extra_contacts}
                 onChange={(event) => setField('extra_contacts', event.target.value)}
-                placeholder={'z. B. Instagram, Discord, Anschrift …\nEine Zeile pro Kontakt.'}
+                placeholder="Kontakt eingeben"
                 rows={2}
                 maxLength={2000}
               />
@@ -333,7 +333,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.how_met}
                 onChange={(event) => setField('how_met', event.target.value)}
-                placeholder="z. B. Schule, Verein, Konzert oder online"
+                placeholder="Eingeben"
                 maxLength={250}
                 autoComplete="off"
               />
@@ -348,7 +348,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input"
                 value={draft.source}
                 onChange={(event) => setField('source', event.target.value)}
-                placeholder="Woher stammt der Eintrag? z. B. Instagram, Empfehlung, Notion"
+                placeholder="Quelle eingeben"
                 maxLength={250}
                 autoComplete="off"
               />
@@ -389,7 +389,7 @@ export function PersonForm({ person, people, onClose, onSubmit }: PersonFormProp
                 className="field-input field-textarea"
                 value={draft.notes}
                 onChange={(event) => setField('notes', event.target.value)}
-                placeholder="Was ist wichtig über diese Person? Z. B. aktuelle Projekte, Gesprächsthemen oder Tipps."
+                placeholder="Notizen eingeben"
                 rows={4}
                 maxLength={5000}
               />

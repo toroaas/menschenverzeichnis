@@ -487,7 +487,7 @@ export function Directory({ session }: { session: Session }) {
               ref={searchRef}
               type="search"
               className="search-input"
-              placeholder="Person, Thema, Ort … suchen"
+              placeholder="Suchen"
               aria-label="Personen durchsuchen"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

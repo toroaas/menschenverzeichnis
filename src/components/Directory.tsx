@@ -93,6 +93,7 @@ export function Directory({ session }: { session: Session }) {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [profile, setProfile] = useState<{ username: string; display_name: string } | null>(null);
 
   const [toast, setToast] = useState<ToastState>(null);
 
@@ -155,6 +156,22 @@ export function Directory({ session }: { session: Session }) {
   useEffect(() => {
     void loadPeople();
   }, [loadPeople]);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from('profiles')
+      .select('username, display_name')
+      .eq('id', session.user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!active || !data) return;
+        setProfile(data as { username: string; display_name: string });
+      });
+    return () => {
+      active = false;
+    };
+  }, [session.user.id]);
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 960px)');
@@ -359,11 +376,17 @@ export function Directory({ session }: { session: Session }) {
     }
   }
 
-  const accountName =
+  const metaDisplayName =
+    (typeof session.user.user_metadata?.display_name === 'string' &&
+      session.user.user_metadata.display_name.trim()) ||
     (typeof session.user.user_metadata?.full_name === 'string' &&
       session.user.user_metadata.full_name.trim()) ||
-    session.user.email?.split('@')[0] ||
-    'Konto';
+    '';
+  const accountName =
+    profile?.display_name?.trim() || metaDisplayName || profile?.username || 'Konto';
+  const accountHandle = profile?.username
+    ? `@${profile.username}`
+    : session.user.email || 'Angemeldet';
 
   return (
     <div className="directory">
@@ -395,7 +418,7 @@ export function Directory({ session }: { session: Session }) {
                   <Avatar name={accountName} size="md" />
                   <div className="account-menu-user">
                     <strong>{accountName}</strong>
-                    <span>{session.user.email}</span>
+                    <span>{accountHandle}</span>
                   </div>
                 </div>
                 <div className="account-menu-sep" />

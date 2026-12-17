@@ -14,7 +14,8 @@ Eine durchsuchbare Datenbank für Menschen: Tobi sammelt Personen mit Themen, F�
 - Personenliste und Detailansicht, optimiert für Handy und Desktop.
 - Deutsche Oberfläche in dezenter Glas-Optik.
 - Dauerhafte Speicherung in Supabase, geschützt durch Login und Row Level Security.
-- Drei Startpersonen: Tobias Huber (Tobi), Niklas Steenfatt und CubeHead.
+- Login und Registrierung mit **Benutzername und Passwort**. Jeder Zugang sieht nur seine eigenen Personen.
+- Drei Startpersonen für Tobis Konto: Tobias Huber (Tobi), Niklas Steenfatt und CubeHead.
 
 ## Technik
 
@@ -25,7 +26,7 @@ Eine durchsuchbare Datenbank für Menschen: Tobi sammelt Personen mit Themen, F�
 | Hosting | Cloudflare Pages (statische Auslieferung) |
 | Schriften | Inter und Fraunces, lokal gebündelt über Fontsource |
 
-Es gibt keinen eigenen Server und keinen kostenpflichtigen Dienst. Der eingebundene Supabase-Publishable-Key ist ein öffentlicher Browser-Client-Key; der Schutz erfolgt über Login und RLS. Ein `service_role`-Key ist nicht im Projekt enthalten und darf nie im Frontend verwendet werden.
+Es gibt keinen eigenen Server und keinen kostenpflichtigen Dienst. Der eingebundene Supabase-Publishable-Key ist ein öffentlicher Browser-Client-Key; der Schutz erfolgt über Login und RLS. Ein `service_role`- oder Secret-Key ist nicht im Projekt enthalten und darf nie im Frontend verwendet werden.
 
 ## Lokal starten
 
@@ -46,21 +47,31 @@ npm run preview   # Produktions-Build lokal ansehen
 Die öffentliche Supabase-Konfiguration steht als Standardwert in `src/lib/supabase.ts` und kann über Umgebungsvariablen überschrieben werden (siehe `.env.example`):
 
 ```dotenv
-VITE_SUPABASE_URL=https://uakioxhypckbhnqciury.supabase.co
+VITE_SUPABASE_URL=https://ldwackbexwhihbsibdze.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
 ```
 
 ## Datenbank
 
-Das Schema liegt in [`supabase/schema.sql`](supabase/schema.sql): Tabelle `public.people`, RLS-Regeln (jeder angemeldete Nutzer sieht und ändert nur eigene Einträge), Index und Trigger für `updated_at`.
+Das Schema liegt in [`supabase/schema.sql`](supabase/schema.sql): Tabellen `public.people` und `public.profiles`, RLS-Regeln, Index, Trigger und die Funktionen für die Benutzername-Anmeldung.
 
-- Die drei Startpersonen sind fest in der Supabase-Instanz angelegt.
-- Neue Einträge bekommen `owner_id = auth.uid()` automatisch über den Spaltenstandard.
-- Anonyme Zugriffe werden von Supabase abgewiesen; die App zeigt ohne Anmeldung nur den Login-Bildschirm.
+- `public.people` gehört über `owner_id` jeweils einem Auth-Konto. Jeder angemeldete Nutzer sieht und ändert nur die eigenen Einträge.
+- `public.profiles` speichert den eindeutigen Benutzernamen (3–20 Zeichen, Kleinbuchstaben, Zahlen, `.`, `_`, `-`) zu jedem Auth-Konto.
+- Bei der Registrierung wird das Profil automatisch per Trigger auf `auth.users` angelegt.
+- Für die Anmeldung löst `public.login_email_for_username` den Benutzernamen zu der internen Login-Adresse auf. Neue Konten erhalten intern `<benutzername>@menschen.local`; die E-Mail-Adresse wird nicht abgefragt.
+- Die drei Startpersonen gehören zu Tobis Konto mit dem Benutzernamen `tobi`.
 
-## Login und Passwort
+### Umzug auf die eigene Supabase-Instanz
 
-Die App ist privat. Zugang hat das in Supabase angelegte Konto mit Tobis E-Mail-Adresse. Das Initialpasswort wurde separat übergeben und steht nicht im Repository. Im laufenden Betrieb kann es über das Konto-Menü (Avatar oben rechts → **Passwort ändern**) geändert werden.
+Die Personen-Datenbank nutzt eine eigene Supabase-Instanz (`ldwackbexwhihbsibdze`, Account von opboxnull), getrennt vom DEL-Trainer-Projekt (`uakioxhypckbhnqciury`). Beim Umzug wurden Tobis Konto (Benutzername `tobi`, bisherige E-Mail `tobi15y5@gmail.com`, gleiches Passwort) und die drei Personen übernommen. Das alte Projekt bleibt als Sicherung unverändert erhalten.
+
+## Login und Registrierung
+
+Die App ist privat, aber neue Konten können sich selbst registrieren:
+
+- **Anmelden:** Benutzername und Passwort. Für das bestehende Konto funktioniert auch weiterhin die E-Mail-Adresse `tobi15y5@gmail.com` mit dem bisherigen Passwort.
+- **Registrieren:** Benutzername, Passwort (mindestens 8 Zeichen) und Passwort-Wiederholung. Neue Konten starten mit einem leeren eigenen Verzeichnis.
+- Das Passwort kann im laufenden Betrieb über das Konto-Menü (Avatar oben rechts → **Passwort ändern**) geändert werden.
 
 ## Hosting auf Cloudflare Pages
 
@@ -70,7 +81,7 @@ Der Produktions-Build liegt nach `npm run build` in `dist/` und wird als Direct 
 
 - **Cloudflare Pages:** kostenlos für statische Seiten; keine Kreditkarte und kein Abo nötig.
 - **Supabase Free:** kostenlose Instanz mit begrenztem Speicher (500 MB Datenbank). Projekte im Free-Tarif können nach längerer Inaktivität pausieren und müssen dann im Supabase-Dashboard reaktiviert werden.
-- **Supabase Auth:** E-Mail/Passwort-Login mit dem vorhandenen Konto; öffentliche Registrierung ist nicht Teil der App. Das Projekt wird auch von anderen Apps genutzt, die Tabelle `public.people` ist aber nur für Tobis Konto sichtbar.
+- **Registrierung:** offen über Benutzername und Passwort. Die Startpersonen sind nur für Tobis Konto sichtbar; andere Konten sehen ihre eigenen Einträge.
 
 ## Projektstruktur
 
@@ -78,11 +89,11 @@ Der Produktions-Build liegt nach `npm run build` in `dist/` und wird als Direct 
 src/
   App.tsx                 Login-Status und Seitenwechsel
   components/
-    Directory.tsx         Suche, Filter, Liste, CRUD-Aktionen
+    Directory.tsx         Suche, Filter, Liste, CRUD-Aktionen, Konto-Menü
     PersonDetail.tsx      Detailansicht
     PersonForm.tsx        Formular zum Anlegen und Bearbeiten
     TagField.tsx          Eingabe für Kategorien, Themen und Fähigkeiten
-    Login.tsx             Anmeldung
+    Login.tsx             Anmeldung und Registrierung mit Benutzername
     ChangePasswordDialog.tsx
     ConfirmDialog.tsx     Löschbestätigung
   lib/
@@ -91,5 +102,5 @@ src/
     utils.ts              Suche, Filter, Facetten, Formatierung
   styles.css              Designsystem und responsive Ansichten
 public/                   Favicon, robots.txt
-supabase/schema.sql       Datenbankschema und RLS
+supabase/schema.sql       Datenbankschema, RLS und Auth-Funktionen
 ```

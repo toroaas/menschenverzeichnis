@@ -14,8 +14,8 @@ Eine durchsuchbare Datenbank für Menschen: Tobi sammelt Personen mit Themen, F�
 - Personenliste und Detailansicht, optimiert für Handy und Desktop.
 - Deutsche Oberfläche in dezenter Glas-Optik.
 - Dauerhafte Speicherung in Supabase, geschützt durch Login und Row Level Security.
-- Login und Registrierung mit **Benutzername und Passwort**. Jeder Zugang sieht nur seine eigenen Personen.
-- Drei Startpersonen für Tobis Konto: Tobias Huber (Tobi), Niklas Steenfatt und CubeHead.
+- Login mit **Benutzername oder E-Mail und Passwort**. Es gibt genau ein Konto und keine Registrierung.
+- Zwei Personen im Verzeichnis: Niklas Steenfatt und CubeHead.
 
 ## Technik
 
@@ -53,24 +53,24 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
 
 ## Datenbank
 
-Das Schema liegt in [`supabase/schema.sql`](supabase/schema.sql): Tabellen `public.people` und `public.profiles`, RLS-Regeln, Index, Trigger und die Funktionen für die Benutzername-Anmeldung.
+Das Schema liegt in [`supabase/schema.sql`](supabase/schema.sql): Tabellen `public.people` und `public.profiles`, RLS-Regeln, Index, Trigger und die Funktion für die Benutzername-Anmeldung.
 
-- `public.people` gehört über `owner_id` jeweils einem Auth-Konto. Jeder angemeldete Nutzer sieht und ändert nur die eigenen Einträge.
-- `public.profiles` speichert den eindeutigen Benutzernamen (3–20 Zeichen, Kleinbuchstaben, Zahlen, `.`, `_`, `-`) zu jedem Auth-Konto.
-- Bei der Registrierung wird das Profil automatisch per Trigger auf `auth.users` angelegt.
-- Für die Anmeldung löst `public.login_email_for_username` den Benutzernamen zu der internen Login-Adresse auf. Neue Konten erhalten intern `<benutzername>@menschen.local`; die E-Mail-Adresse wird nicht abgefragt.
-- Die drei Startpersonen gehören zu Tobis Konto mit dem Benutzernamen `user11` (Login-Adresse `user11@gmail.com`).
+- `public.people` gehört über `owner_id` Tobis einzigem Auth-Konto.
+- `public.profiles` speichert den Benutzernamen `user11` zu diesem Konto.
+- Für die Anmeldung löst `public.login_email_for_username` den Benutzernamen `user11` zur Login-Adresse `user11@gmail.com` auf.
+- Die öffentliche Registrierung ist in Supabase deaktiviert (`disable_signup`). Neue Konten können nicht angelegt werden.
+- Im Verzeichnis stehen Niklas Steenfatt und CubeHead.
 
 ### Umzug auf die eigene Supabase-Instanz
 
-Die Personen-Datenbank nutzt eine eigene Supabase-Instanz (`ldwackbexwhihbsibdze`, Account von opboxnull), getrennt vom DEL-Trainer-Projekt (`uakioxhypckbhnqciury`). Tobis Konto nutzt denselben Login wie beim DEL-Trainer: E-Mail `user11@gmail.com` (bzw. Benutzername `user11`) mit dem Passwort des DEL-Trainer-Kontos. Die drei Personen hängen an diesem Konto. Das alte Projekt bleibt als Sicherung unverändert erhalten.
+Die Personen-Datenbank nutzt eine eigene Supabase-Instanz (`ldwackbexwhihbsibdze`, Account von opboxnull), getrennt vom DEL-Trainer-Projekt (`uakioxhypckbhnqciury`). Tobis Konto nutzt denselben Login wie beim DEL-Trainer: E-Mail `user11@gmail.com` (bzw. Benutzername `user11`) mit dem Passwort des DEL-Trainer-Kontos. Die beiden Personen hängen an diesem Konto. Das alte Projekt bleibt als Sicherung unverändert erhalten.
 
-## Login und Registrierung
+## Login
 
-Die App ist privat, aber neue Konten können sich selbst registrieren:
+Die App ist privat und hat genau ein Konto:
 
-- **Anmelden:** Benutzername oder E-Mail-Adresse und Passwort. Für Tobis Konto funktioniert `user11@gmail.com` (oder der Benutzername `user11`) mit dem Passwort des DEL-Trainer-Kontos.
-- **Registrieren:** Benutzername, Passwort (mindestens 8 Zeichen) und Passwort-Wiederholung. Neue Konten starten mit einem leeren eigenen Verzeichnis.
+- **Anmelden:** Benutzername `user11` oder E-Mail `user11@gmail.com` mit dem Passwort des DEL-Trainer-Kontos.
+- **Keine Registrierung:** Es gibt keinen Registrieren-Link, und neue Konten sind in Supabase deaktiviert.
 - Das Passwort kann im laufenden Betrieb über das Konto-Menü (Avatar oben rechts → **Passwort ändern**) geändert werden.
 
 ## Hosting auf Cloudflare Pages
@@ -81,7 +81,7 @@ Der Produktions-Build liegt nach `npm run build` in `dist/` und wird als Direct 
 
 - **Cloudflare Pages:** kostenlos für statische Seiten; keine Kreditkarte und kein Abo nötig.
 - **Supabase Free:** kostenlose Instanz mit begrenztem Speicher (500 MB Datenbank). Projekte im Free-Tarif können nach längerer Inaktivität pausieren und müssen dann im Supabase-Dashboard reaktiviert werden.
-- **Registrierung:** offen über Benutzername und Passwort. Die Startpersonen sind nur für Tobis Konto sichtbar; andere Konten sehen ihre eigenen Einträge.
+- **Registrierung:** deaktiviert. Es gibt nur das eine Konto; die beiden Personen sind nur dort sichtbar.
 
 ## Projektstruktur
 
@@ -93,7 +93,7 @@ src/
     PersonDetail.tsx      Detailansicht
     PersonForm.tsx        Formular zum Anlegen und Bearbeiten
     TagField.tsx          Eingabe für Kategorien, Themen und Fähigkeiten
-    Login.tsx             Anmeldung und Registrierung mit Benutzername
+    Login.tsx             Anmeldung mit Benutzername oder E-Mail
     ChangePasswordDialog.tsx
     ConfirmDialog.tsx     Löschbestätigung
   lib/
@@ -102,5 +102,5 @@ src/
     utils.ts              Suche, Filter, Facetten, Formatierung
   styles.css              Designsystem und responsive Ansichten
 public/                   Favicon, robots.txt
-supabase/schema.sql       Datenbankschema, RLS und Auth-Funktionen
+supabase/schema.sql       Datenbankschema, RLS und Auth-Funktion
 ```

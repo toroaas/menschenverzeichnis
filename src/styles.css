@@ -885,63 +885,6 @@ a {
   margin-top: 4px;
 }
 
-.form-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 11px 13px;
-  border: 1px solid rgba(47, 101, 84, 0.2);
-  border-radius: 13px;
-  background: rgba(226, 240, 233, 0.9);
-  color: #234b3e;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.form-notice svg {
-  flex: none;
-  margin-top: 1px;
-}
-
-.login-switch {
-  margin: 18px 0 0;
-  text-align: center;
-}
-
-.login-switch p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.login-switch-btn {
-  padding: 2px;
-  border: none;
-  border-radius: 6px;
-  background: none;
-  color: var(--accent);
-  font-size: inherit;
-  font-weight: 650;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.login-switch-btn:hover {
-  color: var(--accent-2);
-}
-
-.login-switch-btn:focus-visible {
-  outline: 2px solid rgba(47, 101, 84, 0.45);
-  outline-offset: 2px;
-}
-
-.login-switch-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .login-note {
   display: flex;
   align-items: flex-start;
@@ -3116,10 +3059,6 @@ a {
 
   .login-form {
     gap: 14px;
-  }
-
-  .login-switch {
-    margin-top: 16px;
   }
 
   .login-foot {
